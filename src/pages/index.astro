@@ -1,0 +1,45 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Preloader from '@/components/Preloader';
+import Header from '@/components/Header';
+import Hero from '@/components/Hero.astro';
+import Story from '@/components/Story.astro';
+import Services from '@/components/Services.astro';
+import Experience from '@/components/Experience.astro';
+import PortfolioSection from '@/components/PortfolioSection.astro';
+import Partners from '@/components/Partners.astro';
+import Leadership from '@/components/Leadership.astro';
+import TestimonialsSection from '@/components/TestimonialsSection.astro';
+import ShopTeaser from '@/components/ShopTeaser.astro';
+import FinalCTA from '@/components/FinalCTA.astro';
+import Footer from '@/components/Footer.astro';
+import StickyMobileCTA from '@/components/StickyMobileCTA.astro';
+---
+<Layout
+  title="Metro The Salon — Luxury Hair, Skin & Beauty Salon in Maninagar, Ahmedabad Since 1960"
+  description="Metro The Salon has crafted timeless beauty experiences in Maninagar, Ahmedabad since 1960. Premium hair styling, colour, skin care, nail care and beauty services — where classic artistry meets modern luxury."
+  path="/"
+>
+  <Preloader client:load />
+  <Header client:load />
+
+  <main id="main">
+    <Hero />
+    <Story />
+    <Services />
+    <Experience />
+    <PortfolioSection />
+    <Partners />
+    <Leadership />
+    <TestimonialsSection />
+    <ShopTeaser />
+    <FinalCTA />
+  </main>
+
+  <Footer />
+  <StickyMobileCTA />
+
+  <script src="../scripts/smooth-scroll.ts"></script>
+  <script src="../scripts/cursor.ts"></script>
+  <script src="../scripts/animations.ts"></script>
+</Layout>

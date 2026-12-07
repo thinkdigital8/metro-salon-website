@@ -1,0 +1,49 @@
+:root {
+  /* Palette */
+  --color-obsidian: #111111;
+  --color-ivory: #f5f1e9;
+  --color-gold: #b99a6b;
+  --color-gold-soft: #cdb792;
+  --color-beige: #d8cbb9;
+  --color-charcoal: #292929;
+
+  --color-bg: var(--color-ivory);
+  --color-fg: var(--color-obsidian);
+  --color-fg-muted: #5a5650;
+  --color-accent: var(--color-gold);
+  --color-surface: #ffffff;
+  --color-surface-dark: var(--color-obsidian);
+  --color-border: rgba(17, 17, 17, 0.12);
+
+  /* Type */
+  --font-display: 'Fraunces', 'Times New Roman', serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --fs-hero: clamp(2.75rem, 9vw, 7.5rem);
+  --fs-h1: clamp(2.25rem, 5vw, 4.5rem);
+  --fs-h2: clamp(1.75rem, 3.4vw, 3rem);
+  --fs-h3: clamp(1.25rem, 2vw, 1.75rem);
+  --fs-body: clamp(1rem, 1.05vw, 1.125rem);
+  --fs-small: 0.875rem;
+  --fs-eyebrow: 0.8125rem;
+
+  /* Rhythm */
+  --section-pad-y: clamp(5rem, 11vw, 9rem);
+  --container-pad-x: clamp(1.5rem, 6vw, 5rem);
+  --container-max: 1600px;
+
+  /* Motion */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 0.4s;
+  --dur-med: 0.8s;
+  --dur-slow: 1.4s;
+}
+
+/* Dark, editorial sections (hero, story, experience, footer) opt in via this class */
+.on-obsidian {
+  --color-bg: var(--color-obsidian);
+  --color-fg: var(--color-ivory);
+  --color-fg-muted: #b8b2a6;
+  --color-surface: var(--color-charcoal);
+  --color-border: rgba(245, 241, 233, 0.14);
+}

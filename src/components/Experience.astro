@@ -1,0 +1,68 @@
+---
+const panels = [
+  'Premium Salon Interiors',
+  'Styling Stations',
+  'Professional Hair Artistry',
+  'The Client Experience',
+  'Beauty Treatments',
+  'Premium International Products',
+];
+---
+<section class="xp on-obsidian">
+  <div class="container xp__head" data-reveal-group>
+    <p class="eyebrow" data-reveal>The Metro Experience</p>
+    <h2 class="heading-l" data-split data-reveal>Every detail. Every moment. Exceptional.</h2>
+  </div>
+
+  <div class="xp__scroll" data-h-scroll>
+    <div class="xp__track" data-h-scroll-track>
+      {panels.map((label) => (
+        <div class="xp__panel">
+          <div class="placeholder-media xp__panel-media" style="aspect-ratio: 3/4;">
+            <span class="placeholder-tag">Interior / Experience Photography Placeholder</span>
+          </div>
+          <span class="xp__panel-label">{label}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .xp__head { padding-top: var(--section-pad-y); margin-bottom: 3rem; max-width: 42rem; }
+
+  .xp__scroll {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .xp__track {
+    display: flex;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    padding-inline: var(--container-pad-x);
+    will-change: transform;
+  }
+
+  .xp__panel {
+    flex: 0 0 auto;
+    width: min(70vw, 360px);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .xp__panel-media { width: 100%; }
+
+  .xp__panel-label {
+    font-size: var(--fs-small);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-beige);
+  }
+
+  @media (min-width: 768px) {
+    .xp__panel { width: 420px; }
+  }
+</style>

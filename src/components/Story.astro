@@ -1,0 +1,108 @@
+---
+import { brand } from '@/data/content';
+
+const milestones = [
+  {
+    mark: brand.since.toString(),
+    title: 'The Beginning',
+    text: 'Metro The Salon opens its doors in Maninagar, Ahmedabad — founded on a simple promise: genuine artistry and personal care for every client who sits in the chair.',
+  },
+  {
+    mark: 'Generations',
+    title: 'A Growing Legacy',
+    text: 'Word of a salon that treats every client like family travels through Maninagar and beyond. Families return across generations, and Metro becomes a trusted name in the city\'s beauty and grooming landscape.',
+  },
+  {
+    mark: 'Today',
+    title: 'Reimagined for a New Era',
+    text: `Under Pranav Gondaliya, Metro continues that same personal philosophy — now paired with premium international products, contemporary technique and a renewed commitment to modern luxury.`,
+  },
+];
+---
+<section id="story" class="story section" data-reveal-group>
+  <div class="container story__grid">
+    <div class="story__intro">
+      <p class="eyebrow" data-reveal>Our Story</p>
+      <h2 class="heading-l" data-split data-reveal>More than six decades. A legacy of beauty.</h2>
+      <p class="body-lead" data-reveal>
+        {brand.name} has spent over sixty years perfecting a single idea: that beauty, done with
+        true artistry and attention, becomes timeless. This is the story of how a Maninagar
+        salon became a trusted name across generations.
+      </p>
+    </div>
+
+    <div class="story__media" data-reveal-media>
+      <div class="placeholder-media story__image" style="aspect-ratio: 4/5;">
+        <span class="placeholder-tag">Heritage Photography Placeholder — Salon Archive</span>
+      </div>
+    </div>
+  </div>
+
+  <ol class="timeline container">
+    {milestones.map((m) => (
+      <li class="timeline__item" data-reveal>
+        <span class="timeline__mark">{m.mark}</span>
+        <h3 class="timeline__title">{m.title}</h3>
+        <p class="timeline__text">{m.text}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .story__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+    margin-bottom: clamp(3.5rem, 8vw, 6rem);
+  }
+
+  .story__intro { display: flex; flex-direction: column; gap: 1.5rem; max-width: 46rem; }
+
+  .story__media { order: -1; }
+  .story__image { width: 100%; }
+
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    border-top: 1px solid var(--color-border);
+    padding-top: 3rem;
+  }
+
+  .timeline__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-right: 1rem;
+    border-left: 1px solid var(--color-border);
+    padding-left: 1.5rem;
+  }
+
+  .timeline__mark {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: var(--color-gold);
+  }
+
+  .timeline__title {
+    font-size: var(--fs-h3);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  .timeline__text {
+    color: var(--color-fg-muted);
+    max-width: 34ch;
+  }
+
+  @media (min-width: 768px) {
+    .story__grid { grid-template-columns: 1fr 0.9fr; }
+    .story__media { order: 1; }
+    .timeline { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>

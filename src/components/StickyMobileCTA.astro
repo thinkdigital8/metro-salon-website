@@ -1,0 +1,27 @@
+---
+import { brand } from '@/data/content';
+---
+<a href={brand.whatsappHref} target="_blank" rel="noreferrer" class="sticky-cta">
+  Book Appointment on WhatsApp
+</a>
+
+<style>
+  .sticky-cta {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 90;
+    display: flex;
+    justify-content: center;
+    padding: 0.95rem 1.5rem;
+    background: var(--color-obsidian);
+    color: var(--color-ivory);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-top: 1px solid rgba(245,241,233,0.14);
+  }
+
+  @media (min-width: 1024px) {
+    .sticky-cta { display: none; }
+  }
+</style>

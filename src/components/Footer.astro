@@ -1,0 +1,98 @@
+---
+import { brand } from '@/data/content';
+
+const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(brand.address.mapsQuery)}`;
+const year = new Date().getFullYear();
+---
+<footer class="footer on-obsidian">
+  <div class="container footer__top">
+    <div class="footer__brand">
+      <span class="footer__title">Metro</span>
+      <span class="footer__since">The Salon — Since {brand.since}</span>
+      <a href={brand.whatsappHref} target="_blank" rel="noreferrer" class="btn btn-solid footer__cta">
+        Book Appointment
+      </a>
+    </div>
+
+    <nav class="footer__col" aria-label="Site">
+      <h3>Explore</h3>
+      <a href="#story">Our Story</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+
+    <div class="footer__col">
+      <h3>Visit</h3>
+      <a href={mapsHref} target="_blank" rel="noreferrer">
+        {brand.address.line1}<br />{brand.address.line2}<br />{brand.address.line3}
+      </a>
+      <div class="footer__hours">
+        {brand.hours.map((h) => (
+          <p>{h.days}: {h.time}</p>
+        ))}
+      </div>
+    </div>
+
+    <div class="footer__col">
+      <h3>Contact</h3>
+      <a href={brand.phoneHref}>{brand.phone}</a>
+      <a href={brand.receptionHref}>Reception: {brand.reception}</a>
+      <a href={`mailto:${brand.email}`}>{brand.email}</a>
+      <div class="footer__social">
+        <a href={brand.social.instagram} target="_blank" rel="noreferrer">Instagram</a>
+        <a href={brand.social.facebook} target="_blank" rel="noreferrer">Facebook</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container footer__bottom">
+    <p>&copy; {year} Metro The Salon. All rights reserved.</p>
+    <a href="#top" class="footer__top-link">Back to top &uarr;</a>
+  </div>
+</footer>
+
+<div class="scroll-progress" data-scroll-progress></div>
+
+<style>
+  .footer { padding-top: clamp(4rem, 9vw, 6rem); padding-bottom: 2rem; }
+
+  .footer__top {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .footer__brand { display: flex; flex-direction: column; gap: 0.75rem; }
+  .footer__title { font-family: var(--font-display); font-size: 2.25rem; text-transform: uppercase; }
+  .footer__since { font-size: var(--fs-small); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-gold); }
+  .footer__cta { margin-top: 1.25rem; width: fit-content; }
+
+  .footer__col { display: flex; flex-direction: column; gap: 0.85rem; font-size: 0.95rem; color: rgba(245,241,233,0.75); }
+  .footer__col h3 {
+    font-family: var(--font-body); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--color-ivory); margin-bottom: 0.25rem; font-weight: 600;
+  }
+  .footer__col a:hover { color: var(--color-gold); }
+  .footer__hours p { margin: 0; }
+  .footer__social { display: flex; gap: 1rem; margin-top: 0.25rem; }
+
+  .footer__bottom {
+    display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between;
+    padding-top: 1.75rem; font-size: 0.8rem; color: rgba(245,241,233,0.5);
+  }
+  .footer__top-link { color: rgba(245,241,233,0.5); }
+  .footer__top-link:hover { color: var(--color-gold); }
+
+  @media (min-width: 900px) {
+    .footer__top { grid-template-columns: 1.4fr 0.8fr 1fr 1fr; }
+  }
+
+  .scroll-progress {
+    position: fixed; top: 0; left: 0; height: 2px; width: 100%;
+    background: var(--color-gold); transform: scaleX(0); transform-origin: left;
+    z-index: 150; pointer-events: none;
+  }
+</style>

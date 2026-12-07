@@ -1,0 +1,11 @@
+---
+interface Props {
+  label: string;
+  ratio?: string; // e.g. '4 / 5'
+  class?: string;
+}
+const { label, ratio = '4 / 5', class: className = '' } = Astro.props;
+---
+<div class={`placeholder-media ${className}`} style={`aspect-ratio: ${ratio};`} role="img" aria-label={label}>
+  <span class="placeholder-tag">{label}</span>
+</div>

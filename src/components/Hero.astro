@@ -1,0 +1,131 @@
+---
+import { brand } from '@/data/content';
+---
+<section id="top" class="hero on-obsidian" data-hero data-parallax-wrap>
+  <div class="hero__media">
+    <div class="placeholder-media hero__bg" data-hero-bg data-parallax="0.18">
+      <span class="placeholder-tag">Hero Photography Placeholder — Campaign Image</span>
+    </div>
+    <div class="hero__scrim"></div>
+  </div>
+
+  <div class="hero__content container">
+    <p class="eyebrow" data-hero-fade>Since {brand.since}</p>
+    <h1 class="hero__headline" data-split data-hero-fade>
+      Beauty is an art. We have mastered it over generations.
+    </h1>
+    <p class="hero__sub body-lead" data-hero-fade>
+      Since {brand.since}, {brand.name} has been creating timeless beauty experiences through
+      exceptional artistry, personalised care and an uncompromising commitment to excellence.
+    </p>
+    <div class="hero__actions" data-hero-fade>
+      <a href="#services" class="btn btn-ghost">Explore Our World</a>
+      <a href={brand.whatsappHref} class="btn btn-solid" target="_blank" rel="noreferrer">Reserve Your Experience</a>
+    </div>
+  </div>
+
+  <a href="#story" class="hero__scroll-indicator" aria-label="Scroll to explore">
+    <span></span>
+  </a>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    padding-top: 7rem;
+  }
+
+  .hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero__bg {
+    position: absolute;
+    inset: -5%;
+    height: 110%;
+  }
+
+  .hero__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(17, 17, 17, 0.35) 0%,
+      rgba(17, 17, 17, 0.25) 35%,
+      rgba(17, 17, 17, 0.92) 100%
+    );
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 1;
+    padding-bottom: clamp(4.5rem, 10vh, 7rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    color: var(--color-ivory);
+  }
+
+  .hero__headline {
+    font-size: var(--fs-hero);
+    line-height: 0.98;
+    text-transform: uppercase;
+    max-width: 16ch;
+  }
+
+  [data-hero-fade] {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+
+  .hero__sub {
+    color: rgba(245, 241, 233, 0.78);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.75rem;
+  }
+
+  .hero__scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    width: 1px;
+    height: 56px;
+    background: rgba(245, 241, 233, 0.3);
+  }
+
+  .hero__scroll-indicator span {
+    position: absolute;
+    top: 0;
+    left: -2px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--color-gold);
+    animation: scrollDot 2.2s var(--ease-luxury) infinite;
+  }
+
+  @keyframes scrollDot {
+    0% { top: 0; opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-hero-fade] { opacity: 1; transform: none; }
+    .hero__scroll-indicator span { animation: none; top: 50%; }
+  }
+</style>

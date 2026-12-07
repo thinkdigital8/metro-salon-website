@@ -1,0 +1,29 @@
+---
+import { brand } from '@/data/content';
+---
+<section id="visit" class="final-cta on-obsidian">
+  <div class="container final-cta__inner" data-reveal-group>
+    <p class="eyebrow" data-reveal>Book Your Visit</p>
+    <h2 class="heading-xl" data-split data-reveal>Your next great look starts here.</h2>
+    <p class="body-lead final-cta__sub" data-reveal>
+      Step into a world where experience meets artistry. Discover the Metro difference.
+    </p>
+    <a href={brand.whatsappHref} target="_blank" rel="noreferrer" class="btn btn-solid final-cta__btn" data-reveal data-cursor-magnetic>
+      Book Your Appointment
+    </a>
+    <p class="final-cta__alt" data-reveal>
+      Or call reception at <a href={brand.receptionHref}>{brand.reception}</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .final-cta { padding-block: clamp(6rem, 16vw, 11rem); text-align: center; }
+  .final-cta__inner {
+    display: flex; flex-direction: column; align-items: center; gap: 1.75rem;
+  }
+  .final-cta__sub { color: rgba(245,241,233,0.75); text-align: center; }
+  .final-cta__btn { margin-top: 0.5rem; }
+  .final-cta__alt { font-size: var(--fs-small); color: rgba(245,241,233,0.6); }
+  .final-cta__alt a { color: var(--color-gold); text-decoration: underline; text-underline-offset: 3px; }
+</style>
