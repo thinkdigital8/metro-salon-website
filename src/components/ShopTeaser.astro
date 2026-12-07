@@ -4,9 +4,8 @@ import { brand } from '@/data/content';
 <section class="shop-teaser section">
   <div class="container shop-teaser__grid" data-reveal-group>
     <div class="shop-teaser__media" data-reveal-media>
-      <div class="placeholder-media" style="aspect-ratio: 5/4;">
-        <span class="placeholder-tag">Product Photography Placeholder</span>
-      </div>
+      <img src="/images/products/wella-oil-reflections.webp" alt="Wella Professionals Oil Reflections luminous smoothening oil" loading="lazy" width="500" height="500" />
+      <img src="/images/products/wella-fusion-conditioner.webp" alt="Wella Professionals Fusion intense repair conditioner" loading="lazy" width="500" height="500" />
     </div>
     <div class="shop-teaser__body">
       <p class="eyebrow" data-reveal>Bring the Salon Home</p>
@@ -30,6 +29,16 @@ import { brand } from '@/data/content';
     gap: 3rem;
     align-items: center;
   }
+  .shop-teaser__media {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-end;
+    justify-content: center;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    padding: 2.5rem 1.5rem;
+  }
+  .shop-teaser__media img { width: 42%; height: auto; }
   .shop-teaser__body { display: flex; flex-direction: column; gap: 1.25rem; max-width: 40rem; }
 
   @media (min-width: 900px) {

@@ -42,8 +42,7 @@ export default function Header() {
       >
         <div className="site-header__inner container">
           <a href="#top" className="brand-mark" aria-label={`${brand.name} — home`}>
-            <span className="brand-mark__title">Metro</span>
-            <span className="brand-mark__since">Since {brand.since}</span>
+            <img src="/images/logo.png" alt={brand.name} width={140} height={112} className="brand-mark__logo" />
           </a>
 
           <nav className="nav-desktop" aria-label="Primary">
@@ -122,19 +121,14 @@ export default function Header() {
           gap: 2rem;
         }
 
-        .brand-mark { display: flex; flex-direction: column; line-height: 1; gap: 0.2rem; }
-        .brand-mark__title {
-          font-family: var(--font-display);
-          font-size: 1.5rem;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
+        .brand-mark { display: flex; align-items: center; }
+        .brand-mark__logo {
+          height: 2.75rem;
+          width: auto;
+          filter: brightness(0) invert(1);
+          transition: opacity var(--dur-fast) var(--ease-luxury);
         }
-        .brand-mark__since {
-          font-size: 0.6rem;
-          letter-spacing: 0.22em;
-          text-transform: uppercase;
-          color: var(--color-gold);
-        }
+        .site-header:not(.is-scrolled) .brand-mark__logo { opacity: 0.96; }
 
         .nav-desktop { display: none; gap: 2.1rem; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
         .nav-desktop a { position: relative; padding-bottom: 0.3rem; opacity: 0.88; transition: opacity var(--dur-fast) var(--ease-luxury); }

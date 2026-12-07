@@ -1,25 +1,51 @@
 import { useEffect, useMemo, useState } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 
-type Category = 'Haircuts' | 'Colour' | 'Styling' | 'Nail Artistry' | 'Salon Life';
+type Category = 'Hair Styling' | 'Colour' | 'Bridal & Makeup';
 
-const CATEGORIES: Category[] = ['Haircuts', 'Colour', 'Styling', 'Nail Artistry', 'Salon Life'];
+const CATEGORIES: Category[] = ['Hair Styling', 'Colour', 'Bridal & Makeup'];
 
-type Item = { id: number; category: Category; ratio: string };
+type Item = {
+  id: number;
+  category: Category;
+  src: string;
+  alt: string;
+  fit: 'cover' | 'contain';
+  bg?: string;
+};
 
+// Every image here is a real, authentic Metro The Salon photograph.
 const ITEMS: Item[] = [
-  { id: 1, category: 'Haircuts', ratio: '4/5' },
-  { id: 2, category: 'Colour', ratio: '1/1' },
-  { id: 3, category: 'Styling', ratio: '3/4' },
-  { id: 4, category: 'Nail Artistry', ratio: '1/1' },
-  { id: 5, category: 'Salon Life', ratio: '4/5' },
-  { id: 6, category: 'Haircuts', ratio: '3/4' },
-  { id: 7, category: 'Colour', ratio: '4/5' },
-  { id: 8, category: 'Styling', ratio: '1/1' },
-  { id: 9, category: 'Nail Artistry', ratio: '4/5' },
-  { id: 10, category: 'Salon Life', ratio: '3/4' },
-  { id: 11, category: 'Haircuts', ratio: '1/1' },
-  { id: 12, category: 'Colour', ratio: '3/4' },
+  {
+    id: 1,
+    category: 'Hair Styling',
+    src: '/images/hero.jpg',
+    alt: 'Styled waves and balayage colour at Metro The Salon',
+    fit: 'cover',
+  },
+  {
+    id: 2,
+    category: 'Colour',
+    src: '/images/portfolio/colour-1.webp',
+    alt: 'Warm balayage colour result at Metro The Salon',
+    fit: 'contain',
+    bg: 'var(--color-charcoal)',
+  },
+  {
+    id: 3,
+    category: 'Colour',
+    src: '/images/portfolio/colour-2.webp',
+    alt: 'Rich burgundy hair colour result at Metro The Salon',
+    fit: 'contain',
+    bg: 'var(--color-beige)',
+  },
+  {
+    id: 4,
+    category: 'Bridal & Makeup',
+    src: '/images/portfolio/bridal-makeup.jpg',
+    alt: 'Bridal makeup and styling by Metro The Salon',
+    fit: 'cover',
+  },
 ];
 
 export default function Portfolio() {
@@ -76,12 +102,11 @@ export default function Portfolio() {
           <button
             key={item.id}
             className="portfolio__item"
-            style={{ aspectRatio: item.ratio }}
             onClick={() => setLightboxIndex(i)}
-            aria-label={`Open ${item.category} image ${item.id} in lightbox`}
+            aria-label={`Open ${item.category} image in lightbox`}
           >
-            <span className="placeholder-media portfolio__media">
-              <span className="placeholder-tag">{item.category} Placeholder</span>
+            <span className="portfolio__media" style={{ background: item.bg }}>
+              <img src={item.src} alt={item.alt} loading="lazy" style={{ objectFit: item.fit }} />
             </span>
           </button>
         ))}
@@ -99,10 +124,12 @@ export default function Portfolio() {
           >
             <ChevronLeft size={28} strokeWidth={1.25} />
           </button>
-          <div className="lightbox__frame placeholder-media" style={{ aspectRatio: '4/5' }}>
-            <span className="placeholder-tag">
-              {filtered[lightboxIndex].category} — Portfolio Photography Placeholder
-            </span>
+          <div className="lightbox__frame" style={{ background: filtered[lightboxIndex].bg }}>
+            <img
+              src={filtered[lightboxIndex].src}
+              alt={filtered[lightboxIndex].alt}
+              style={{ objectFit: filtered[lightboxIndex].fit }}
+            />
           </div>
           <button
             className="lightbox__nav lightbox__nav--next"
@@ -138,14 +165,15 @@ export default function Portfolio() {
           border: none; background: none; padding: 0; width: 100%; display: block;
           overflow: hidden;
         }
-        .portfolio__media { width: 100%; height: 100%; transition: transform 0.6s var(--ease-luxury); }
-        .portfolio__item:hover .portfolio__media { transform: scale(1.04); }
+        .portfolio__media {
+          display: block; width: 100%; aspect-ratio: 4/5; overflow: hidden;
+        }
+        .portfolio__media img {
+          width: 100%; height: 100%; transition: transform 0.6s var(--ease-luxury);
+        }
+        .portfolio__item:hover .portfolio__media img { transform: scale(1.05); }
 
         @media (min-width: 640px) {
-          .portfolio__grid { grid-template-columns: repeat(3, 1fr); }
-          .portfolio__item:nth-child(5n+1) { grid-row: span 2; }
-        }
-        @media (min-width: 1024px) {
           .portfolio__grid { grid-template-columns: repeat(4, 1fr); }
         }
 
@@ -156,7 +184,11 @@ export default function Portfolio() {
           padding: 2rem;
           animation: fadeIn 0.3s var(--ease-luxury);
         }
-        .lightbox__frame { width: min(90vw, 480px); }
+        .lightbox__frame {
+          width: min(90vw, 480px); aspect-ratio: 4/5; display: flex; align-items: center; justify-content: center;
+          overflow: hidden;
+        }
+        .lightbox__frame img { width: 100%; height: 100%; }
         .lightbox__close {
           position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: none; color: #fff;
         }

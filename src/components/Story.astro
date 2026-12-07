@@ -32,8 +32,14 @@ const milestones = [
     </div>
 
     <div class="story__media" data-reveal-media>
-      <div class="placeholder-media story__image" style="aspect-ratio: 4/5;">
-        <span class="placeholder-tag">Heritage Photography Placeholder — Salon Archive</span>
+      <div class="story__image">
+        <img
+          src="/images/story/chair-illustration.webp"
+          alt="Illustration of a vintage salon styling chair"
+          width="626"
+          height="765"
+          loading="lazy"
+        />
       </div>
     </div>
   </div>
@@ -61,7 +67,21 @@ const milestones = [
   .story__intro { display: flex; flex-direction: column; gap: 1.5rem; max-width: 46rem; }
 
   .story__media { order: -1; }
-  .story__image { width: 100%; }
+  .story__image {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    background: var(--color-charcoal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-border);
+  }
+  .story__image img {
+    width: 62%;
+    height: auto;
+    filter: invert(0.92) brightness(1.08);
+    opacity: 0.92;
+  }
 
   .timeline {
     list-style: none;

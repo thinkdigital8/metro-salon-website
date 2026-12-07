@@ -1,5 +1,11 @@
 ---
 import { services, brand } from '@/data/content';
+
+const serviceImages: Record<string, { src: string; fit: 'cover' | 'contain'; bg?: string }> = {
+  'hair-styling-haircuts': { src: '/images/hero.jpg', fit: 'cover' },
+  'hair-colour-treatments': { src: '/images/portfolio/colour-2.webp', fit: 'contain', bg: 'var(--color-beige)' },
+  'beauty-grooming': { src: '/images/portfolio/bridal-makeup.jpg', fit: 'cover' },
+};
 ---
 <section id="services" class="services section" data-reveal-group>
   <div class="container services__head">
@@ -12,9 +18,20 @@ import { services, brand } from '@/data/content';
       <article class="service-row" data-reveal>
         <span class="service-row__index">{String(i + 1).padStart(2, '0')}</span>
 
-        <div class="service-row__media placeholder-media" style="aspect-ratio: 5/4;">
-          <span class="placeholder-tag">Service Photography Placeholder</span>
-        </div>
+        {serviceImages[service.slug] ? (
+          <div class="service-row__media" style={`background:${serviceImages[service.slug].bg ?? 'transparent'};`}>
+            <img
+              src={serviceImages[service.slug].src}
+              alt={service.title}
+              loading="lazy"
+              style={`object-fit:${serviceImages[service.slug].fit};`}
+            />
+          </div>
+        ) : (
+          <div class="service-row__media placeholder-media">
+            <span class="placeholder-tag">Service Photography Placeholder</span>
+          </div>
+        )}
 
         <div class="service-row__body">
           <h3 class="service-row__title">{service.title}</h3>
@@ -61,6 +78,13 @@ import { services, brand } from '@/data/content';
 
   .service-row__media {
     display: none;
+    aspect-ratio: 5/4;
+    overflow: hidden;
+  }
+
+  .service-row__media img {
+    width: 100%;
+    height: 100%;
   }
 
   .service-row__body { display: flex; flex-direction: column; gap: 0.9rem; }

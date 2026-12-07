@@ -3,9 +3,16 @@ import { brand } from '@/data/content';
 ---
 <section id="top" class="hero on-obsidian" data-hero data-parallax-wrap>
   <div class="hero__media">
-    <div class="placeholder-media hero__bg" data-hero-bg data-parallax="0.18">
-      <span class="placeholder-tag">Hero Photography Placeholder — Campaign Image</span>
-    </div>
+    <img
+      src="/images/hero.jpg"
+      alt="Styled hair artistry at Metro The Salon"
+      width="1600"
+      height="1150"
+      class="hero__bg"
+      data-hero-bg
+      data-parallax="0.18"
+      fetchpriority="high"
+    />
     <div class="hero__scrim"></div>
   </div>
 
@@ -48,7 +55,11 @@ import { brand } from '@/data/content';
   .hero__bg {
     position: absolute;
     inset: -5%;
+    width: 110%;
     height: 110%;
+    object-fit: cover;
+    object-position: 50% 15%;
+    filter: saturate(0.9) contrast(1.05);
   }
 
   .hero__scrim {
