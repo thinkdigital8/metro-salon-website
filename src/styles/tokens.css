@@ -32,6 +32,9 @@
   --container-pad-x: clamp(1.5rem, 6vw, 5rem);
   --container-max: 1600px;
 
+  /* Shape */
+  --radius-img: 14px;
+
   /* Motion */
   --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 0.4s;

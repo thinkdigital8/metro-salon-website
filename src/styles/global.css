@@ -170,6 +170,7 @@ button {
 .placeholder-media {
   position: relative;
   overflow: hidden;
+  border-radius: var(--radius-img);
   background: linear-gradient(145deg, #2a2a2a 0%, #1c1c1c 45%, #3a3326 100%);
   display: flex;
   align-items: flex-end;

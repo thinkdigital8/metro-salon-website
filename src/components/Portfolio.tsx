@@ -167,6 +167,7 @@ export default function Portfolio() {
         }
         .portfolio__media {
           display: block; width: 100%; aspect-ratio: 4/5; overflow: hidden;
+          border-radius: var(--radius-img);
         }
         .portfolio__media img {
           width: 100%; height: 100%; transition: transform 0.6s var(--ease-luxury);
@@ -186,7 +187,7 @@ export default function Portfolio() {
         }
         .lightbox__frame {
           width: min(90vw, 480px); aspect-ratio: 4/5; display: flex; align-items: center; justify-content: center;
-          overflow: hidden;
+          overflow: hidden; border-radius: var(--radius-img);
         }
         .lightbox__frame img { width: 100%; height: 100%; }
         .lightbox__close {
