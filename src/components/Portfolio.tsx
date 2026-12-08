@@ -19,8 +19,8 @@ const ITEMS: Item[] = [
   {
     id: 1,
     category: 'Hair Styling',
-    src: '/images/hero.jpg',
-    alt: 'Styled waves and balayage colour at Metro The Salon',
+    src: '/images/portfolio/hair-styling-1.jpg',
+    alt: 'Voluminous blow-dry styling result at Metro The Salon',
     fit: 'cover',
   },
   {
@@ -42,7 +42,7 @@ const ITEMS: Item[] = [
   {
     id: 4,
     category: 'Bridal & Makeup',
-    src: '/images/portfolio/bridal-makeup.jpg',
+    src: '/images/portfolio/makeup-1.jpg',
     alt: 'Bridal makeup and styling by Metro The Salon',
     fit: 'cover',
   },
