@@ -1,0 +1,53 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Preloader from '@/components/Preloader';
+import Header from '@/components/Header';
+import PartnersDirectory from '@/components/PartnersDirectory.astro';
+import CTABand from '@/components/CTABand.astro';
+import Footer from '@/components/Footer.astro';
+import StickyMobileCTA from '@/components/StickyMobileCTA.astro';
+---
+<Layout
+  title="Our Professional Partners — Metro The Salon"
+  description="The premium international brands Metro The Salon trusts and works with, including Wella Professionals, Schwarzkopf, Moroccanoil and System Professional."
+  path="/partners"
+  interior
+>
+  <Preloader client:load />
+  <Header client:load interior />
+
+  <main id="main">
+    <section class="section partners-intro">
+      <div class="container" data-reveal-group>
+        <p class="eyebrow" data-reveal>Our Professional Partners</p>
+        <h1 class="heading-l" data-split data-reveal>Excellence, backed by the best.</h1>
+        <p class="body-lead" data-reveal>
+          Every treatment at Metro The Salon is built on premium, professional-grade product lines
+          from the world's leading beauty brands — because genuine artistry deserves genuine ingredients.
+        </p>
+      </div>
+    </section>
+    <PartnersDirectory />
+    <CTABand
+      eyebrow="Experience It Yourself"
+      title="Feel the difference premium products make."
+      subtitle="Book your next appointment and see what these brands can do in the right hands."
+    />
+  </main>
+
+  <Footer />
+  <StickyMobileCTA />
+
+  <script src="../scripts/smooth-scroll.ts"></script>
+  <script src="../scripts/cursor.ts"></script>
+  <script src="../scripts/animations.ts"></script>
+</Layout>
+
+<style>
+  .partners-intro .container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 42rem;
+  }
+</style>

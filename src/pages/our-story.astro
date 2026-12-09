@@ -1,0 +1,32 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Preloader from '@/components/Preloader';
+import Header from '@/components/Header';
+import Story from '@/components/Story.astro';
+import Leadership from '@/components/Leadership.astro';
+import CTABand from '@/components/CTABand.astro';
+import Footer from '@/components/Footer.astro';
+import StickyMobileCTA from '@/components/StickyMobileCTA.astro';
+---
+<Layout
+  title="Our Story — Metro The Salon | Since 1960, Maninagar, Ahmedabad"
+  description="Discover the six-decade story of Metro The Salon in Maninagar, Ahmedabad — from its founding in 1960 to today's leadership under Pranav Gondaliya."
+  path="/our-story"
+  interior
+>
+  <Preloader client:load />
+  <Header client:load interior />
+
+  <main id="main">
+    <Story />
+    <Leadership />
+    <CTABand />
+  </main>
+
+  <Footer />
+  <StickyMobileCTA />
+
+  <script src="../scripts/smooth-scroll.ts"></script>
+  <script src="../scripts/cursor.ts"></script>
+  <script src="../scripts/animations.ts"></script>
+</Layout>

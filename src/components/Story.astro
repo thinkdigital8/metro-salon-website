@@ -1,6 +1,8 @@
 ---
 import { brand } from '@/data/content';
 
+const yearsOfArtistry = new Date().getFullYear() - brand.since;
+
 const milestones = [
   {
     mark: brand.since.toString(),
@@ -19,16 +21,21 @@ const milestones = [
   },
 ];
 ---
-<section id="story" class="story section" data-reveal-group>
+<section id="story" class="story section" data-reveal-group data-glow>
   <div class="container story__grid">
     <div class="story__intro">
       <p class="eyebrow" data-reveal>Our Story</p>
-      <h2 class="heading-l" data-split data-reveal>More than six decades. A legacy of beauty.</h2>
+      <h1 class="heading-l" data-split data-reveal>More than six decades. A legacy of beauty.</h1>
       <p class="body-lead" data-reveal>
         {brand.name} has spent over sixty years perfecting a single idea: that beauty, done with
         true artistry and attention, becomes timeless. This is the story of how a Maninagar
         salon became a trusted name across generations.
       </p>
+
+      <div class="story__stat" data-reveal>
+        <span class="story__stat-number"><span data-counter={yearsOfArtistry}>0</span>+</span>
+        <span class="story__stat-label">Years of<br />Continuous Artistry</span>
+      </div>
     </div>
 
     <div class="story__media" data-reveal-media>
@@ -65,6 +72,30 @@ const milestones = [
   }
 
   .story__intro { display: flex; flex-direction: column; gap: 1.5rem; max-width: 46rem; }
+
+  .story__stat {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-border);
+    width: fit-content;
+  }
+
+  .story__stat-number {
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 5vw, 3.75rem);
+    line-height: 1;
+    color: var(--color-gold);
+  }
+
+  .story__stat-label {
+    font-size: var(--fs-small);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-fg-muted);
+    line-height: 1.4;
+  }
 
   .story__media { order: -1; }
   .story__image {

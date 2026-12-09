@@ -10,6 +10,24 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Keeps anchor-linked sections clear of the fixed header */
+[id] {
+  scroll-margin-top: 6.5rem;
+}
+
+/* Interior (non-homepage) pages: the first section has no big hero to
+   clear the fixed header itself, so give it room here instead. */
+.page-interior > main:first-of-type {
+  padding-top: clamp(6.5rem, 11vw, 8rem);
+}
+
+/* Pages whose first section is its own full-bleed image hero (like FinalCTA
+   used as a page header) clear the fixed header on their own; let the image
+   run flush to the top edge instead of leaving a gap above it. */
+.page-interior > main.has-media-hero:first-of-type {
+  padding-top: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -136,8 +154,26 @@ button {
   background: transparent;
   color: inherit;
   transition: background var(--dur-fast) var(--ease-luxury), color var(--dur-fast) var(--ease-luxury),
-    transform var(--dur-fast) var(--ease-luxury);
+    transform var(--dur-fast) var(--ease-luxury), box-shadow var(--dur-fast) var(--ease-luxury);
   white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.4) 48%, transparent 76%);
+  transform: translateX(-130%);
+  transition: transform 0.75s var(--ease-luxury);
+  pointer-events: none;
+}
+
+.btn:hover::before {
+  transform: translateX(130%);
 }
 
 .btn-solid {
@@ -148,21 +184,21 @@ button {
 
 .btn:hover {
   transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(17, 17, 17, 0.16);
 }
 
 .btn-solid:hover {
   background: var(--color-accent);
   border-color: var(--color-accent);
   color: var(--color-obsidian);
+  box-shadow: 0 10px 28px rgba(185, 154, 107, 0.35);
 }
 
 .btn-ghost:hover {
-  background: currentColor;
-  color: var(--color-bg);
-}
-
-.on-obsidian .btn-ghost:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
   color: var(--color-obsidian);
+  box-shadow: 0 10px 28px rgba(185, 154, 107, 0.35);
 }
 
 /* ---------- Placeholder imagery ---------- */
@@ -207,6 +243,33 @@ button {
   color: rgba(245, 241, 233, 0.55);
   border: 1px solid rgba(245, 241, 233, 0.3);
   padding: 0.4em 0.75em;
+}
+
+/* Ambient gold glow — adds layered depth to flat light sections */
+[data-glow] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+[data-glow]::after {
+  content: '';
+  position: absolute;
+  width: 34rem;
+  height: 34rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(185, 154, 107, 0.22), transparent 72%);
+  top: -15rem;
+  right: -12rem;
+  z-index: -1;
+  pointer-events: none;
+}
+
+[data-glow='reverse']::after {
+  top: auto;
+  bottom: -15rem;
+  right: auto;
+  left: -12rem;
 }
 
 .visually-hidden {

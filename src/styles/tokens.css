@@ -40,6 +40,9 @@
   --dur-fast: 0.4s;
   --dur-med: 0.8s;
   --dur-slow: 1.4s;
+
+  /* Texture */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* Dark, editorial sections (hero, story, experience, footer) opt in via this class */
@@ -49,4 +52,20 @@
   --color-fg-muted: #b8b2a6;
   --color-surface: var(--color-charcoal);
   --color-border: rgba(245, 241, 233, 0.14);
+
+  position: relative;
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
+
+/* Filmic grain — applied automatically to every dark section for a tactile, premium finish */
+.on-obsidian::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: var(--grain);
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  pointer-events: none;
 }

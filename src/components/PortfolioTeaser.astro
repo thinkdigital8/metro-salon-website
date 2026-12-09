@@ -1,0 +1,54 @@
+---
+import { portfolioItems } from '@/data/content';
+---
+<section id="portfolio" class="portfolio-teaser section" data-reveal-group>
+  <div class="container">
+    <p class="eyebrow" data-reveal>Our Portfolio</p>
+    <h2 class="heading-l" data-split data-reveal style="margin-bottom: 2.5rem;">Artistry that speaks for itself.</h2>
+
+    <div class="portfolio-teaser__grid" data-reveal>
+      {portfolioItems.slice(0, 4).map((item) => (
+        <span class="portfolio-teaser__media" data-tilt style={{ background: item.bg }}>
+          <img src={item.src} alt={item.alt} loading="lazy" style={{ objectFit: item.fit }} />
+        </span>
+      ))}
+    </div>
+
+    <a href="/portfolio" class="btn btn-ghost" data-reveal data-cursor-magnetic>View Full Portfolio</a>
+  </div>
+</section>
+
+<style>
+  .portfolio-teaser__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .portfolio-teaser__media {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4/5;
+    overflow: hidden;
+    border-radius: var(--radius-img);
+    position: relative;
+    box-shadow: inset 0 0 2.75rem rgba(17, 17, 17, 0.24);
+    transition: transform 0.15s ease-out;
+  }
+
+  .portfolio-teaser__media img {
+    width: 100%;
+    height: 100%;
+    filter: saturate(0.92) contrast(1.06);
+    transition: transform 0.6s var(--ease-luxury);
+  }
+
+  .portfolio-teaser__media:hover img {
+    transform: scale(1.05);
+  }
+
+  @media (min-width: 640px) {
+    .portfolio-teaser__grid { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>

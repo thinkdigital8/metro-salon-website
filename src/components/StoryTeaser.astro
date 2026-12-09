@@ -1,0 +1,96 @@
+---
+import { brand } from '@/data/content';
+
+const yearsOfArtistry = new Date().getFullYear() - brand.since;
+---
+<section id="story" class="story-teaser section" data-reveal-group data-glow>
+  <div class="container story-teaser__grid">
+    <div class="story-teaser__intro">
+      <p class="eyebrow" data-reveal>Our Story</p>
+      <h2 class="heading-l" data-split data-reveal>More than six decades. A legacy of beauty.</h2>
+      <p class="body-lead" data-reveal>
+        {brand.name} has spent over sixty years perfecting a single idea: that beauty, done with
+        true artistry and attention, becomes timeless — led today by {brand.legalOwner}, continuing
+        a family legacy of personal care.
+      </p>
+
+      <div class="story-teaser__stat" data-reveal>
+        <span class="story-teaser__stat-number"><span data-counter={yearsOfArtistry}>0</span>+</span>
+        <span class="story-teaser__stat-label">Years of<br />Continuous Artistry</span>
+      </div>
+
+      <a href="/our-story" class="btn btn-ghost" data-reveal data-cursor-magnetic>Read Our Full Story</a>
+    </div>
+
+    <div class="story-teaser__media" data-reveal-media>
+      <div class="story-teaser__image">
+        <img
+          src="/images/story/chair-illustration.webp"
+          alt="Illustration of a vintage salon styling chair"
+          width="626"
+          height="765"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .story-teaser__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .story-teaser__intro { display: flex; flex-direction: column; gap: 1.5rem; max-width: 46rem; align-items: flex-start; }
+
+  .story-teaser__stat {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-border);
+    width: fit-content;
+  }
+
+  .story-teaser__stat-number {
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 5vw, 3.75rem);
+    line-height: 1;
+    color: var(--color-gold);
+  }
+
+  .story-teaser__stat-label {
+    font-size: var(--fs-small);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-fg-muted);
+    line-height: 1.4;
+  }
+
+  .story-teaser__media { order: -1; }
+  .story-teaser__image {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    background: var(--color-charcoal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-img);
+    overflow: hidden;
+  }
+  .story-teaser__image img {
+    width: 62%;
+    height: auto;
+    filter: invert(0.92) brightness(1.08);
+    opacity: 0.92;
+  }
+
+  @media (min-width: 768px) {
+    .story-teaser__grid { grid-template-columns: 1fr 0.9fr; }
+    .story-teaser__media { order: 1; }
+  }
+</style>

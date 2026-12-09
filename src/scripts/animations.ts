@@ -105,7 +105,24 @@ function initParallax() {
 }
 
 function initCounters() {
-  // Reserved for future verified-metric counters. No placeholder stats are animated.
+  const els = document.querySelectorAll<HTMLElement>('[data-counter]');
+  els.forEach((el) => {
+    const target = parseInt(el.dataset.counter || '0', 10);
+    if (reduceMotion) {
+      el.textContent = String(target);
+      return;
+    }
+    const counter = { value: 0 };
+    gsap.to(counter, {
+      value: target,
+      duration: 1.8,
+      ease: 'power2.out',
+      scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+      onUpdate: () => {
+        el.textContent = String(Math.floor(counter.value));
+      },
+    });
+  });
 }
 
 function initMarquee() {

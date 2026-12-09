@@ -25,11 +25,12 @@ export const brand = {
     { days: 'Sunday', time: 'Closed' },
   ],
   social: {
-    instagram: 'https://www.instagram.com/',
+    instagram: 'https://www.instagram.com/metrothesalon/',
     facebook: 'https://www.facebook.com/',
   },
   whatsappHref:
     'https://wa.me/919974041007?text=Hello%20Metro%20The%20Salon%2C%20I%20would%20like%20to%20book%20an%20appointment.',
+  googleReviewsHref: 'https://maps.app.goo.gl/LjTeDP29DdRWsufV9',
 };
 
 export type ServiceCategory = {
@@ -99,6 +100,15 @@ export const services: ServiceCategory[] = [
   },
 ];
 
+export const serviceImages: Record<string, { src: string; fit: 'cover' | 'contain'; bg?: string }> = {
+  'hair-styling-haircuts': { src: '/images/portfolio/hair-styling-1.jpg', fit: 'cover' },
+  'hair-colour-treatments': { src: '/images/portfolio/colour-2.webp', fit: 'contain', bg: 'var(--color-beige)' },
+  'professional-hair-care': { src: '/images/services/hair-care.jpg', fit: 'cover' },
+  'skin-care-facials': { src: '/images/services/skin-care-facials.jpg', fit: 'cover' },
+  'manicure-pedicure': { src: '/images/services/manicure-pedicure.jpg', fit: 'cover' },
+  'beauty-grooming': { src: '/images/portfolio/makeup-1.jpg', fit: 'cover' },
+};
+
 export const partners: string[] = [
   'Wella Professionals',
   'Schwarzkopf',
@@ -141,6 +151,72 @@ export const reviews: Review[] = [
   { name: 'Anand Patel', rating: 5, source: 'Google' },
   { name: 'Mithun Singh', rating: 5, source: 'Google' },
   { name: 'Gondliya Keval', rating: 5, source: 'Google' },
+];
+
+export type PortfolioCategory = 'Hair Styling' | 'Colour' | 'Bridal & Makeup';
+
+export type PortfolioItem = {
+  id: number;
+  category: PortfolioCategory;
+  src: string;
+  alt: string;
+  fit: 'cover' | 'contain';
+  bg?: string;
+};
+
+// Every image here is a real, authentic Metro The Salon photograph.
+export const portfolioItems: PortfolioItem[] = [
+  {
+    id: 1,
+    category: 'Hair Styling',
+    src: '/images/portfolio/hair-styling-1.jpg',
+    alt: 'Voluminous blow-dry styling result at Metro The Salon',
+    fit: 'cover',
+  },
+  {
+    id: 2,
+    category: 'Colour',
+    src: '/images/portfolio/colour-1.webp',
+    alt: 'Warm balayage colour result at Metro The Salon',
+    fit: 'contain',
+    bg: 'var(--color-charcoal)',
+  },
+  {
+    id: 3,
+    category: 'Colour',
+    src: '/images/portfolio/colour-2.webp',
+    alt: 'Rich burgundy hair colour result at Metro The Salon',
+    fit: 'contain',
+    bg: 'var(--color-beige)',
+  },
+  {
+    id: 4,
+    category: 'Bridal & Makeup',
+    src: '/images/portfolio/makeup-1.jpg',
+    alt: 'Bridal makeup and styling by Metro The Salon',
+    fit: 'cover',
+  },
+  {
+    id: 5,
+    category: 'Hair Styling',
+    src: '/images/portfolio/mens-grooming.jpg',
+    alt: 'Precision hair design and men\'s grooming at Metro The Salon',
+    fit: 'cover',
+  },
+  {
+    id: 6,
+    category: 'Colour',
+    src: '/images/portfolio/colour-3.jpg',
+    alt: 'Rich auburn balayage colour result at Metro The Salon',
+    fit: 'cover',
+  },
+  {
+    id: 7,
+    category: 'Bridal & Makeup',
+    src: '/images/portfolio/bridal-2.jpg',
+    alt: 'Traditional bridal makeup and jewellery styling by Metro The Salon',
+    fit: 'cover',
+  },
 ];
 
 export const founder = {

@@ -1,5 +1,12 @@
 ---
 import { brand } from '@/data/content';
+
+interface Props {
+  headingTag?: 'h1' | 'h2';
+}
+
+const { headingTag = 'h2' } = Astro.props;
+const Heading = headingTag;
 ---
 <section id="visit" class="final-cta on-obsidian" data-parallax-wrap>
   <div class="final-cta__media">
@@ -17,7 +24,7 @@ import { brand } from '@/data/content';
 
   <div class="container final-cta__inner" data-reveal-group>
     <p class="eyebrow" data-reveal>Book Your Visit</p>
-    <h2 class="final-cta__headline" data-split data-reveal>Your next great look starts here.</h2>
+    <Heading class="final-cta__headline" data-split data-reveal>Your next great look starts here.</Heading>
     <p class="body-lead final-cta__sub" data-reveal>
       Step into a world where experience meets artistry. Discover the Metro difference.
     </p>
@@ -25,7 +32,7 @@ import { brand } from '@/data/content';
       <a href={brand.whatsappHref} target="_blank" rel="noreferrer" class="btn btn-solid" data-cursor-magnetic>
         Book on WhatsApp
       </a>
-      <a href={brand.receptionHref} class="btn btn-ghost">
+      <a href={brand.receptionHref} class="btn btn-ghost" data-cursor-magnetic>
         Call {brand.reception}
       </a>
     </div>
@@ -48,9 +55,12 @@ import { brand } from '@/data/content';
 
   .final-cta__bg {
     position: absolute;
-    inset: -5%;
-    width: 110%;
-    height: 110%;
+    top: -20%;
+    bottom: -20%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 140%;
     object-fit: cover;
     object-position: center 25%;
     filter: saturate(1.05) contrast(1.05);
@@ -59,12 +69,8 @@ import { brand } from '@/data/content';
   .final-cta__scrim {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      180deg,
-      rgba(17, 17, 17, 0.35) 0%,
-      rgba(17, 17, 17, 0.55) 50%,
-      rgba(17, 17, 17, 0.78) 100%
-    );
+    background: radial-gradient(120% 90% at 50% 38%, rgba(17, 17, 17, 0.2), rgba(17, 17, 17, 0.6) 70%),
+      linear-gradient(180deg, rgba(17, 17, 17, 0.4) 0%, rgba(17, 17, 17, 0.58) 50%, rgba(17, 17, 17, 0.82) 100%);
   }
 
   .final-cta__inner {

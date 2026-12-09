@@ -21,11 +21,12 @@ const year = new Date().getFullYear();
 
     <nav class="footer__col" aria-label="Site">
       <h3>Explore</h3>
-      <a href="#story">Our Story</a>
-      <a href="#services">Services</a>
-      <a href="#portfolio">Portfolio</a>
-      <a href="#partners">Partners</a>
-      <a href="#reviews">Reviews</a>
+      <a href="/our-story">Our Story</a>
+      <a href="/services">Services</a>
+      <a href="/menu">Full Menu</a>
+      <a href="/portfolio">Portfolio</a>
+      <a href="/partners">Partners</a>
+      <a href="/reviews">Reviews</a>
     </nav>
 
     <div class="footer__col">
@@ -64,7 +65,7 @@ const year = new Date().getFullYear();
 
   <div class="container footer__bottom">
     <p>&copy; {year} {brand.name}. All rights reserved.</p>
-    <a href="#top" class="footer__top-link">
+    <a href="#main" class="footer__top-link">
       Back to top <span aria-hidden="true">&uarr;</span>
     </a>
   </div>
@@ -86,8 +87,8 @@ const year = new Date().getFullYear();
     border-bottom: 1px solid var(--color-border);
   }
 
-  .footer__brand { display: flex; flex-direction: column; gap: 1.1rem; }
-  .footer__logo { height: 3rem; width: auto; filter: brightness(0) invert(1); }
+  .footer__brand { display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; }
+  .footer__logo { height: 3rem; width: auto; flex-shrink: 0; filter: brightness(0) invert(1); }
   .footer__tagline { font-size: 0.9rem; color: rgba(245,241,233,0.6); max-width: 26ch; line-height: 1.5; }
 
   .footer__social { display: flex; gap: 0.75rem; margin-top: 0.25rem; }

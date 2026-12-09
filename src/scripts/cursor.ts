@@ -45,6 +45,21 @@ if (!reduceMotion && isFine) {
     });
   });
 
+  const TILT_STRENGTH = 8;
+  document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((el) => {
+    el.addEventListener('mousemove', (e) => {
+      const rect = el.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width - 0.5;
+      const py = (e.clientY - rect.top) / rect.height - 0.5;
+      el.style.transform = `perspective(900px) rotateX(${(-py * TILT_STRENGTH).toFixed(2)}deg) rotateY(${(
+        px * TILT_STRENGTH
+      ).toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`;
+    });
+    el.addEventListener('mouseleave', () => {
+      el.style.transform = '';
+    });
+  });
+
   const style = document.createElement('style');
   style.textContent = `
     .cursor-dot, .cursor-ring { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 999; border-radius: 50%; }

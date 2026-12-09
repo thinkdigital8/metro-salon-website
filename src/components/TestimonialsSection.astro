@@ -1,10 +1,105 @@
 ---
 import Testimonials from './Testimonials';
+import { reviews, brand } from '@/data/content';
+
+interface Props {
+  headingTag?: 'h1' | 'h2';
+}
+
+const { headingTag = 'h1' } = Astro.props;
+const Heading = headingTag;
+
+const average = reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length;
+const averageDisplay = average.toFixed(1);
+const filledStars = Math.round(average);
 ---
 <section id="reviews" class="section">
   <div class="container" data-reveal-group>
     <p class="eyebrow" data-reveal>Customer Love</p>
-    <h2 class="heading-l" data-split data-reveal style="margin-bottom: 2.5rem;">Trust, built over generations.</h2>
+    <Heading class="heading-l" data-split data-reveal style="margin-bottom: 2.5rem;">Trust, built over generations.</Heading>
+
+    <div class="reviews-stats" data-reveal>
+      <div class="reviews-stats__score">
+        <span class="reviews-stats__number">{averageDisplay}</span>
+        <div class="reviews-stats__stars" aria-hidden="true">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <svg viewBox="0 0 24 24" width="18" height="18" fill={i < filledStars ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="1.5">
+              <path d="M12 3.5l2.6 5.6 6 .7-4.4 4.1 1.2 6-5.4-3-5.4 3 1.2-6-4.4-4.1 6-.7Z" stroke-linejoin="round" />
+            </svg>
+          ))}
+        </div>
+      </div>
+      <div class="reviews-stats__meta">
+        <p class="reviews-stats__label">Average from our verified Google reviews</p>
+        <a href={brand.googleReviewsHref} target="_blank" rel="noreferrer" class="reviews-stats__link" data-cursor-magnetic>
+          <svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true">
+            <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 3l6-6C34.5 5.1 29.5 3 24 3 12.4 3 3 12.4 3 24s9.4 21 21 21 21-9.4 21-21c0-1.4-.1-2.7-.4-3.5z" />
+            <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.6 16 18.9 13 24 13c3.1 0 5.8 1.1 8 3l6-6C34.5 5.1 29.5 3 24 3 16.3 3 9.7 7.3 6.3 14.7z" />
+            <path fill="#4CAF50" d="M24 45c5.4 0 10.3-2.1 14-5.5l-6.5-5.3C29.5 36 26.9 37 24 37c-5.2 0-9.6-3.3-11.3-8l-6.6 5.1C9.6 40.5 16.3 45 24 45z" />
+            <path fill="#1976D2" d="M43.6 20.5H24v8h11.3c-.8 2.3-2.3 4.3-4.3 5.7l6.5 5.3C41.9 36 44 30.5 44 24c0-1.4-.1-2.7-.4-3.5z" />
+          </svg>
+          View all reviews on Google
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+
     <Testimonials client:visible />
   </div>
 </section>
+
+<style>
+  .reviews-stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem 2rem;
+    padding: 1.5rem clamp(1.25rem, 3vw, 2rem);
+    margin-bottom: clamp(2.5rem, 6vw, 3.5rem);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-img);
+  }
+
+  .reviews-stats__score {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .reviews-stats__number {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 3rem);
+    line-height: 1;
+  }
+
+  .reviews-stats__stars { display: flex; gap: 0.15rem; color: var(--color-gold); }
+
+  .reviews-stats__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding-left: clamp(1.25rem, 3vw, 2rem);
+    border-left: 1px solid var(--color-border);
+  }
+
+  .reviews-stats__label { font-size: var(--fs-small); color: var(--color-fg-muted); }
+
+  .reviews-stats__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--fs-small);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    width: fit-content;
+    border-bottom: 1px solid var(--color-fg);
+    padding-bottom: 0.2rem;
+    transition: gap var(--dur-fast) var(--ease-luxury), color var(--dur-fast) var(--ease-luxury), border-color var(--dur-fast) var(--ease-luxury);
+  }
+
+  .reviews-stats__link:hover {
+    gap: 0.75rem;
+    color: var(--color-gold);
+    border-color: var(--color-gold);
+  }
+</style>

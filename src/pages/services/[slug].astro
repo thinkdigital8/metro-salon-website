@@ -1,0 +1,213 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Preloader from '@/components/Preloader';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer.astro';
+import CTABand from '@/components/CTABand.astro';
+import StickyMobileCTA from '@/components/StickyMobileCTA.astro';
+import MenuTable from '@/components/MenuTable.astro';
+import { services, serviceImages, brand } from '@/data/content';
+import { menSections, womenSections, serviceMenuMap, priceDisclaimer } from '@/data/menu';
+
+export function getStaticPaths() {
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+const image = serviceImages[service.slug];
+const menuRefs = serviceMenuMap[service.slug] ?? {};
+const menCategories = (menuRefs.men ?? [])
+  .map((id) => menSections.find((c) => c.id === id))
+  .filter(Boolean);
+const womenCategories = (menuRefs.women ?? [])
+  .map((id) => womenSections.find((c) => c.id === id))
+  .filter(Boolean);
+const hasBoth = menCategories.length > 0 && womenCategories.length > 0;
+
+const otherServices = services.filter((s) => s.slug !== service.slug);
+---
+<Layout
+  title={`${service.title} — Metro The Salon | Maninagar, Ahmedabad`}
+  description={service.description}
+  path={`/services/${service.slug}`}
+  interior
+>
+  <Preloader client:load />
+  <Header client:load interior />
+
+  <main id="main">
+    <section class="svc-hero section" data-reveal-group>
+      <div class="container svc-hero__grid">
+        <div class="svc-hero__text">
+          <p class="eyebrow" data-reveal>
+            <a href="/services">Our Services</a> / {service.shortTitle}
+          </p>
+          <h1 class="heading-l" data-split data-reveal>{service.title}</h1>
+          <p class="svc-hero__desc" data-reveal>{service.description}</p>
+          <ul class="svc-hero__highlights" data-reveal>
+            {service.highlights.map((h) => <li>{h}</li>)}
+          </ul>
+          <div class="svc-hero__ctas" data-reveal>
+            <a href={brand.whatsappHref} target="_blank" rel="noreferrer" class="btn btn-solid">
+              Book this service
+            </a>
+            <a href="/menu" class="btn btn-ghost" data-cursor-magnetic>View full menu</a>
+          </div>
+        </div>
+
+        {image ? (
+          <div class="svc-hero__media" data-tilt>
+            <img src={image.src} alt={service.title} style={`object-fit:${image.fit}; background:${image.bg ?? 'transparent'};`} />
+          </div>
+        ) : (
+          <div class="svc-hero__media placeholder-media">
+            <span class="placeholder-tag">Service Photography Placeholder</span>
+          </div>
+        )}
+      </div>
+    </section>
+
+    {(menCategories.length > 0 || womenCategories.length > 0) && (
+      <section class="svc-menu section" data-reveal-group>
+        <div class="container">
+          <p class="eyebrow" data-reveal>Pricing</p>
+          <h2 class="heading-m" data-reveal>
+            {service.shortTitle} Menu
+          </h2>
+          <p class="svc-menu__disclaimer" data-reveal>{priceDisclaimer}</p>
+
+          <div class={`svc-menu__columns ${hasBoth ? 'has-both' : ''}`}>
+            {menCategories.length > 0 && (
+              <div class="svc-menu__col">
+                {hasBoth && <h3 class="svc-menu__gender">Men's Menu</h3>}
+                {menCategories.map((cat) => cat && <MenuTable category={cat} />)}
+              </div>
+            )}
+            {womenCategories.length > 0 && (
+              <div class="svc-menu__col">
+                {hasBoth && <h3 class="svc-menu__gender">Women's Menu</h3>}
+                {womenCategories.map((cat) => cat && <MenuTable category={cat} />)}
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="svc-more section" data-reveal-group>
+      <div class="container">
+        <p class="eyebrow" data-reveal>Explore More</p>
+        <div class="svc-more__grid">
+          {otherServices.map((s) => (
+            <a href={`/services/${s.slug}`} class="svc-more__card" data-reveal>
+              <span class="svc-more__title">{s.shortTitle}</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <CTABand
+      eyebrow="Book a Service"
+      title="Ready to book your appointment?"
+      subtitle="Tell us which service you're after and we'll take care of the rest."
+    />
+  </main>
+
+  <Footer />
+  <StickyMobileCTA />
+
+  <script src="../../scripts/smooth-scroll.ts"></script>
+  <script src="../../scripts/cursor.ts"></script>
+  <script src="../../scripts/animations.ts"></script>
+</Layout>
+
+<style>
+  .svc-hero__grid {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+
+  .svc-hero__text { display: flex; flex-direction: column; gap: 1.1rem; }
+
+  .eyebrow a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+
+  .svc-hero__desc { max-width: 52ch; color: var(--color-fg-muted); font-size: 1.05rem; }
+
+  .svc-hero__highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: var(--fs-small);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-fg-muted);
+  }
+  .svc-hero__highlights li::before { content: '— '; color: var(--color-gold); }
+
+  .svc-hero__ctas { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.5rem; }
+
+  .svc-hero__media {
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    border-radius: var(--radius-img);
+    box-shadow: inset 0 0 2.75rem rgba(17, 17, 17, 0.24);
+  }
+  .svc-hero__media img { width: 100%; height: 100%; filter: saturate(0.95) contrast(1.05); }
+
+  @media (min-width: 900px) {
+    .svc-hero__grid { grid-template-columns: 1fr 1fr; align-items: center; }
+  }
+
+  .svc-menu { background: var(--color-surface, var(--color-beige)); }
+  .svc-menu__disclaimer {
+    max-width: 62ch;
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--color-fg-muted);
+  }
+
+  .svc-menu__columns { display: grid; gap: 0 clamp(2rem, 5vw, 4rem); margin-top: 1rem; }
+  .svc-menu__columns.has-both { grid-template-columns: 1fr; }
+  @media (min-width: 900px) {
+    .svc-menu__columns.has-both { grid-template-columns: 1fr 1fr; }
+  }
+
+  .svc-menu__gender {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    letter-spacing: 0.06em;
+    padding-top: 1.5rem;
+    color: var(--color-gold);
+  }
+
+  .svc-more__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+
+  .svc-more__card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 1.4rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-img);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    transition: border-color var(--dur-fast) var(--ease-luxury), color var(--dur-fast) var(--ease-luxury);
+  }
+  .svc-more__card:hover { border-color: var(--color-gold); color: var(--color-gold); }
+</style>

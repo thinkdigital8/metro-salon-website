@@ -1,0 +1,34 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Preloader from '@/components/Preloader';
+import Header from '@/components/Header';
+import Services from '@/components/Services.astro';
+import CTABand from '@/components/CTABand.astro';
+import Footer from '@/components/Footer.astro';
+import StickyMobileCTA from '@/components/StickyMobileCTA.astro';
+---
+<Layout
+  title="Our Services — Metro The Salon | Hair, Skin & Beauty, Maninagar"
+  description="Explore every service at Metro The Salon: hair styling & haircuts, colour & treatments, skin care & facials, nail care, manicure & pedicure, and bridal & beauty grooming."
+  path="/services"
+  interior
+>
+  <Preloader client:load />
+  <Header client:load interior />
+
+  <main id="main">
+    <Services />
+    <CTABand
+      eyebrow="Book a Service"
+      title="Ready to book your appointment?"
+      subtitle="Tell us which service you're after and we'll take care of the rest."
+    />
+  </main>
+
+  <Footer />
+  <StickyMobileCTA />
+
+  <script src="../scripts/smooth-scroll.ts"></script>
+  <script src="../scripts/cursor.ts"></script>
+  <script src="../scripts/animations.ts"></script>
+</Layout>

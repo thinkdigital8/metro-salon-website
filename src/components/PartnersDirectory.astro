@@ -1,0 +1,79 @@
+---
+import { partners } from '@/data/content';
+
+const logos = partners.map((name) => ({
+  name,
+  file: name
+    .toLowerCase()
+    .replace(/&/g, 'and')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, ''),
+}));
+---
+<section class="partners-directory section">
+  <div class="container partners-directory__grid" data-reveal-group>
+    {logos.map((logo) => (
+      <div class="partners-directory__card" data-reveal data-tilt>
+        <img src={`/images/partners/${logo.file}.webp`} alt={logo.name} loading="lazy" width="240" height="152" />
+        <span class="partners-directory__name">{logo.name}</span>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .partners-directory__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .partners-directory__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2rem 1.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-img);
+    background: var(--color-surface);
+    text-align: center;
+    transition: transform 0.15s ease-out, border-color var(--dur-fast) var(--ease-luxury),
+      box-shadow var(--dur-fast) var(--ease-luxury);
+  }
+
+  .partners-directory__card:hover {
+    border-color: var(--color-gold);
+    box-shadow: 0 16px 32px rgba(17, 17, 17, 0.08);
+  }
+
+  .partners-directory__card img {
+    height: 2.75rem;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    filter: grayscale(1);
+    opacity: 0.75;
+    transition: opacity var(--dur-fast) var(--ease-luxury), filter var(--dur-fast) var(--ease-luxury);
+  }
+
+  .partners-directory__card:hover img {
+    filter: none;
+    opacity: 1;
+  }
+
+  .partners-directory__name {
+    font-size: var(--fs-small);
+    letter-spacing: 0.04em;
+    color: var(--color-fg-muted);
+  }
+
+  @media (min-width: 640px) {
+    .partners-directory__grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media (min-width: 1024px) {
+    .partners-directory__grid { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>

@@ -3,3 +3,9 @@ dist
 .astro
 .DS_Store
 
+# Raw personal photo dump and original brochure source files — not part of
+# the built site (curated copies already live in public/images and
+# public/brochures, which are tracked).
+Metro_The_Salon_photos/
+Broucher/
+

@@ -1,11 +1,11 @@
 ---
 const panels = [
-  'Premium Salon Interiors',
-  'Styling Stations',
-  'Professional Hair Artistry',
-  'The Client Experience',
-  'Beauty Treatments',
-  'Premium International Products',
+  { label: 'Premium Salon Interiors', src: '/images/experience/salon-interior.jpg' },
+  { label: 'Styling Stations', src: '/images/experience/styling-stations.jpg' },
+  { label: 'Professional Hair Artistry', src: '/images/experience/hair-artistry.jpg' },
+  { label: 'The Client Experience', src: '/images/experience/client-experience.jpg' },
+  { label: 'Beauty Treatments', src: '/images/experience/beauty-treatments.jpg' },
+  { label: 'Premium International Products', src: '/images/experience/premium-products.jpg' },
 ];
 ---
 <section class="xp on-obsidian">
@@ -16,12 +16,12 @@ const panels = [
 
   <div class="xp__scroll" data-h-scroll>
     <div class="xp__track" data-h-scroll-track>
-      {panels.map((label) => (
+      {panels.map((panel) => (
         <div class="xp__panel">
-          <div class="placeholder-media xp__panel-media" style="aspect-ratio: 3/4;">
-            <span class="placeholder-tag">Interior / Experience Photography Placeholder</span>
+          <div class="xp__panel-media" style="aspect-ratio: 3/4;" data-tilt>
+            <img src={panel.src} alt={panel.label} loading="lazy" />
           </div>
-          <span class="xp__panel-label">{label}</span>
+          <span class="xp__panel-label">{panel.label}</span>
         </div>
       ))}
     </div>
@@ -53,7 +53,22 @@ const panels = [
     gap: 1rem;
   }
 
-  .xp__panel-media { width: 100%; }
+  .xp__panel-media {
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--radius-img);
+    box-shadow: inset 0 0 2.75rem rgba(17, 17, 17, 0.3);
+  }
+
+  .xp__panel-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.95) contrast(1.05);
+    transition: transform 0.6s var(--ease-luxury);
+  }
+
+  .xp__panel:hover .xp__panel-media img { transform: scale(1.04); }
 
   .xp__panel-label {
     font-size: var(--fs-small);

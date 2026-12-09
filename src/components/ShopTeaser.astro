@@ -1,7 +1,7 @@
 ---
 import { brand } from '@/data/content';
 ---
-<section class="shop-teaser section">
+<section class="shop-teaser section" data-glow="reverse">
   <div class="container shop-teaser__grid" data-reveal-group>
     <div class="shop-teaser__media" data-reveal-media>
       <img src="/images/products/wella-oil-reflections.webp" alt="Wella Professionals Oil Reflections luminous smoothening oil" loading="lazy" width="500" height="500" />
@@ -39,7 +39,15 @@ import { brand } from '@/data/content';
     border-radius: var(--radius-img);
     padding: 2.5rem 1.5rem;
   }
-  .shop-teaser__media img { width: 42%; height: auto; }
+  .shop-teaser__media img {
+    width: 42%;
+    height: auto;
+    transition: transform var(--dur-fast) var(--ease-luxury), filter var(--dur-fast) var(--ease-luxury);
+  }
+  .shop-teaser__media img:hover {
+    transform: translateY(-6px) scale(1.03);
+    filter: drop-shadow(0 14px 20px rgba(17, 17, 17, 0.18));
+  }
   .shop-teaser__body { display: flex; flex-direction: column; gap: 1.25rem; max-width: 40rem; }
 
   @media (min-width: 900px) {

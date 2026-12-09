@@ -6,9 +6,10 @@ interface Props {
   title: string;
   description: string;
   path?: string;
+  interior?: boolean;
 }
 
-const { title, description, path = '/' } = Astro.props;
+const { title, description, path = '/', interior = false } = Astro.props;
 const canonical = new URL(path, Astro.site).toString();
 
 const structuredData = {
@@ -73,6 +74,8 @@ const structuredData = {
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to content</a>
-    <slot />
+    <div class={interior ? 'page-interior' : undefined}>
+      <slot />
+    </div>
   </body>
 </html>

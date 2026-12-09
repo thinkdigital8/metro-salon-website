@@ -1,55 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { portfolioItems, type PortfolioCategory } from '@/data/content';
 
-type Category = 'Hair Styling' | 'Colour' | 'Bridal & Makeup';
+const CATEGORIES: PortfolioCategory[] = ['Hair Styling', 'Colour', 'Bridal & Makeup'];
 
-const CATEGORIES: Category[] = ['Hair Styling', 'Colour', 'Bridal & Makeup'];
-
-type Item = {
-  id: number;
-  category: Category;
-  src: string;
-  alt: string;
-  fit: 'cover' | 'contain';
-  bg?: string;
-};
-
-// Every image here is a real, authentic Metro The Salon photograph.
-const ITEMS: Item[] = [
-  {
-    id: 1,
-    category: 'Hair Styling',
-    src: '/images/portfolio/hair-styling-1.jpg',
-    alt: 'Voluminous blow-dry styling result at Metro The Salon',
-    fit: 'cover',
-  },
-  {
-    id: 2,
-    category: 'Colour',
-    src: '/images/portfolio/colour-1.webp',
-    alt: 'Warm balayage colour result at Metro The Salon',
-    fit: 'contain',
-    bg: 'var(--color-charcoal)',
-  },
-  {
-    id: 3,
-    category: 'Colour',
-    src: '/images/portfolio/colour-2.webp',
-    alt: 'Rich burgundy hair colour result at Metro The Salon',
-    fit: 'contain',
-    bg: 'var(--color-beige)',
-  },
-  {
-    id: 4,
-    category: 'Bridal & Makeup',
-    src: '/images/portfolio/makeup-1.jpg',
-    alt: 'Bridal makeup and styling by Metro The Salon',
-    fit: 'cover',
-  },
-];
+const ITEMS = portfolioItems;
 
 export default function Portfolio() {
-  const [active, setActive] = useState<Category | 'All'>('All');
+  const [active, setActive] = useState<PortfolioCategory | 'All'>('All');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const filtered = useMemo(
@@ -105,7 +63,7 @@ export default function Portfolio() {
             onClick={() => setLightboxIndex(i)}
             aria-label={`Open ${item.category} image in lightbox`}
           >
-            <span className="portfolio__media" style={{ background: item.bg }}>
+            <span className="portfolio__media" data-tilt style={{ background: item.bg }}>
               <img src={item.src} alt={item.alt} loading="lazy" style={{ objectFit: item.fit }} />
             </span>
           </button>
@@ -168,9 +126,13 @@ export default function Portfolio() {
         .portfolio__media {
           display: block; width: 100%; aspect-ratio: 4/5; overflow: hidden;
           border-radius: var(--radius-img);
+          position: relative;
+          box-shadow: inset 0 0 2.75rem rgba(17, 17, 17, 0.24);
+          transition: transform 0.15s ease-out;
         }
         .portfolio__media img {
           width: 100%; height: 100%; transition: transform 0.6s var(--ease-luxury);
+          filter: saturate(0.92) contrast(1.06);
         }
         .portfolio__item:hover .portfolio__media img { transform: scale(1.05); }
 

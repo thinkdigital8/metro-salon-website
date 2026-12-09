@@ -1,0 +1,57 @@
+---
+import { brand } from '@/data/content';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+}
+
+const {
+  eyebrow = 'Book Your Visit',
+  title = 'Ready for your next great look?',
+  subtitle = 'Step into a world where experience meets artistry. Discover the Metro difference.',
+} = Astro.props;
+---
+<section class="cta-band section on-obsidian">
+  <div class="container cta-band__inner" data-reveal-group>
+    <p class="eyebrow" data-reveal>{eyebrow}</p>
+    <h2 class="heading-m" data-reveal>{title}</h2>
+    <p class="body-lead cta-band__sub" data-reveal>{subtitle}</p>
+    <div class="cta-band__actions" data-reveal>
+      <a href={brand.whatsappHref} target="_blank" rel="noreferrer" class="btn btn-solid" data-cursor-magnetic>
+        Book on WhatsApp
+      </a>
+      <a href={brand.receptionHref} class="btn btn-ghost" data-cursor-magnetic>
+        Call {brand.reception}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band {
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .cta-band__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.4rem;
+  }
+
+  .cta-band__sub {
+    color: var(--color-fg-muted);
+    text-align: center;
+  }
+
+  .cta-band__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+</style>

@@ -3,15 +3,20 @@ import { Menu, X, Phone } from 'lucide-react';
 import { brand } from '@/data/content';
 
 const NAV_LINKS = [
-  { label: 'Our Story', href: '#story' },
-  { label: 'Services', href: '#services' },
-  { label: 'Portfolio', href: '#portfolio' },
-  { label: 'Partners', href: '#partners' },
-  { label: 'Reviews', href: '#reviews' },
-  { label: 'Visit Us', href: '#visit' },
+  { label: 'Our Story', href: '/our-story' },
+  { label: 'Services', href: '/services' },
+  { label: 'Menu', href: '/menu' },
+  { label: 'Portfolio', href: '/portfolio' },
+  { label: 'Partners', href: '/partners' },
+  { label: 'Reviews', href: '/reviews' },
+  { label: 'Visit Us', href: '/visit' },
 ];
 
-export default function Header() {
+interface Props {
+  interior?: boolean;
+}
+
+export default function Header({ interior = false }: Props) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const lastY = useRef(0);
@@ -33,15 +38,16 @@ export default function Header() {
   }, [menuOpen]);
 
   const closeMenu = () => setMenuOpen(false);
+  const solid = scrolled || interior;
 
   return (
     <>
       <header
-        className={`site-header ${scrolled ? 'is-scrolled' : ''} ${hidden ? 'is-hidden' : ''}`}
-        data-scrolled={scrolled}
+        className={`site-header ${solid ? 'is-scrolled' : ''} ${hidden ? 'is-hidden' : ''}`}
+        data-scrolled={solid}
       >
         <div className="site-header__inner container">
-          <a href="#top" className="brand-mark" aria-label={`${brand.name} — home`}>
+          <a href="/" className="brand-mark" aria-label={`${brand.name} — home`}>
             <img src="/images/logo.png" alt={brand.name} width={140} height={112} className="brand-mark__logo" />
           </a>
 

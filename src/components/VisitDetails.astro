@@ -1,0 +1,125 @@
+---
+import { brand } from '@/data/content';
+
+const mapsQuery = encodeURIComponent(brand.address.mapsQuery);
+const mapsHref = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
+const mapsEmbedSrc = `https://www.google.com/maps?q=${mapsQuery}&output=embed`;
+---
+<section id="details" class="visit-details section">
+  <div class="container visit-details__grid" data-reveal-group>
+    <div class="visit-details__body">
+      <p class="eyebrow" data-reveal>Find Us</p>
+      <h2 class="heading-l" data-split data-reveal>Visit Metro The Salon.</h2>
+
+      <dl class="visit-details__list" data-reveal>
+        <div class="visit-details__item">
+          <dt>Address</dt>
+          <dd>
+            {brand.address.line1}<br />
+            {brand.address.line2}<br />
+            {brand.address.line3}
+          </dd>
+        </div>
+        <div class="visit-details__item">
+          <dt>Hours</dt>
+          <dd>
+            {brand.hours.map((h) => (
+              <span class="visit-details__hours-row">{h.days}: {h.time}</span>
+            ))}
+          </dd>
+        </div>
+        <div class="visit-details__item">
+          <dt>Contact</dt>
+          <dd>
+            <a href={brand.phoneHref}>{brand.phone}</a><br />
+            <a href={brand.receptionHref}>Reception — {brand.reception}</a><br />
+            <a href={`mailto:${brand.email}`}>{brand.email}</a>
+          </dd>
+        </div>
+      </dl>
+
+      <a href={mapsHref} target="_blank" rel="noreferrer" class="btn btn-ghost" data-reveal data-cursor-magnetic>
+        Get Directions
+      </a>
+    </div>
+
+    <div class="visit-details__map" data-reveal-media>
+      <iframe
+        src={mapsEmbedSrc}
+        title={`Map to ${brand.name}`}
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+  </div>
+</section>
+
+<style>
+  .visit-details__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .visit-details__body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 32rem;
+  }
+
+  .visit-details__list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin: 0;
+  }
+
+  .visit-details__item dt {
+    font-size: var(--fs-small);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    margin-bottom: 0.4rem;
+  }
+
+  .visit-details__item dd {
+    margin: 0;
+    color: var(--color-fg-muted);
+    line-height: 1.6;
+  }
+
+  .visit-details__item dd a {
+    color: var(--color-fg);
+    transition: color var(--dur-fast) var(--ease-luxury);
+  }
+
+  .visit-details__item dd a:hover {
+    color: var(--color-gold);
+  }
+
+  .visit-details__hours-row {
+    display: block;
+  }
+
+  .visit-details__map {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius-img);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    filter: grayscale(0.25) contrast(1.05);
+  }
+
+  .visit-details__map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  @media (min-width: 900px) {
+    .visit-details__grid { grid-template-columns: 0.9fr 1fr; }
+    .visit-details__map { aspect-ratio: 1 / 1; }
+  }
+</style>
